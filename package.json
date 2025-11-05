@@ -1,0 +1,29 @@
+{
+  "dependencies": {
+    "gh-pages": "^6.3.0",
+    "vite": "^7.2.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "lint": "eslint .",
+    "preview": "vite preview",
+    "predeploy": "npm run build",
+    "deploy": "gh-pages -d dist"
+  },
+  "name": "reactcomponents",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dzyy3/InteractiveArchive.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/dzyy3/InteractiveArchive/issues"
+  },
+  "homepage": "https://github.com/dzyy3/InteractiveArchive#readme"
+}

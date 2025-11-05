@@ -1,67 +1,68 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
-import Welcome from './components/Welcome/Welcome'
-import ProfileCard from './components/ProfileCard/ProfileCard'
-import ImageCard from './components/ImageCard/ImageCard'
-import ImageData from './data/images.json'
+// Tutorials: 
+// https://www.youtube.com/watch?v=s2skans2dP4&t=50s
+// https://www.youtube.com/watch?v=wIyHSOugGGw&t=29s
+// https://react.dev/reference/react-dom
 
 
-function App() {
-  const name = "olykoeks";
-  const fact = "There are two main types: yeast-raised and cake donuts";
+import React, { useState } from "react";
+import BodyDisplay from "./components/BodyDisplay/BodyDisplay.jsx";
+import TattooSelector from "./components/TattooSelector/TattooSelector.jsx";
+import "./App.css"; // no need for "../src"
 
-  const [images, setImages] = useState(ImageData);
-  const moveImageToFront = (index) => {
-    //stores the new image array in memory with the selected image at the front
-    const newImages = [...images]; 
-    const [selected] = newImages.splice(index, 1);
-    newImages.unshift(selected);
-    setImages(newImages);
+const App = () => {
+  const [selectedTattoos, setSelectedTattoos] = useState({
+    neck: null,
+    rib: null,
+    wrist: null,
+    upperLeg: null,
+    lowerLeg: null,
+  });
+
+  const [character, setCharacter] = useState("Alex"); // default to female
+
+  const handleTattooSelect = (placement, tattoo) => {
+    setSelectedTattoos({ ...selectedTattoos, [placement]: tattoo });
   };
 
-
   return (
+    <div className="app-container">
+      {/* Navigation Bar */}
+      <nav className="navbar">
+        <h1 className="nav-title">  ࣪ ˖☆ ࣪⭑ ݁˖ .☆ . ݁ ˖ ☆⊹ ࣪ ┆ ˖ ࣪⊹ ࣪ ★ ⋆.˚  ⊹ ࣪  Tattoo Body Mapper ࣪ ˖⋆˚★ ₊ ⊹　  ࣪˖ ࣪ ₊  ࣪ ˖. ݁⊹ ࣪˖　࣪ ˖　.  ݁  ݁　. 
+        </h1>
+        <div className="nav-links">
+          <button
+            className={`nav-link ${character === "Alex" ? "active" : ""}`}
+            onClick={() => setCharacter("Alex")}
+          >
+            Alex
+          </button>
+          <button
+            className={`nav-link ${character === "orion" ? "active" : ""}`}
+            onClick={() => setCharacter("orion")}
+          >
+            Orion
+          </button>
+        </div>
+      </nav>
 
-  //define image data
-
-    <>
-      {/* render our image card */}
-
-    <div class="ProfileCards">
-      <ProfileCard img='/src/assets/Fritter.png' donutName="Apple fritter" fact="Apple fritters are an ancient food, with modern ancestors like the Roman scriblita and medieval cryspeys."/>
-
-      <ProfileCard img='/src/assets/Glaze.png' donutName="Glazed Donut" fact="Salvation Army volunteers served glazed donuts to soldiers during World War I to boost morale. "/>
-
-      <ProfileCard img='/src/assets/Maple.png' donutName="Maple Bar" fact="They are often called a Long John in the midwest, but are called Maple Bars on the West coast."/>
+      {/* Main Layout */}
+      <div className="main-content">
+        <BodyDisplay selectedTattoos={selectedTattoos} character={character} />
+        <div className="right-panel">
+          <h2 className="page-title">
+            {character === "Alex"
+              ? "Alex's Tattoo Layout ᯓ★"
+              :"Orion’s Tattoo Layout  ݁₊ ⊹ . ݁˖ . ݁·ꕤ"}
+          </h2>
+          <TattooSelector
+            selectedTattoos={selectedTattoos}
+            onSelect={handleTattooSelect}
+          />
+        </div>
+      </div>
     </div>
-    
-    <h1>Sort the donuts from best to less best flavor!</h1>
-
-    <div className="gallery"> 
-      {images.map((image, i) => (
-        <ImageCard  
-          title={image.title} 
-          key={image.id}
-          image={image}
-          onMoveToFront={() => {moveImageToFront(i)}}
-        /> 
-      ))}
-    </div>
-    <button 
-      onClick={() => setImages([...images].sort(() => Math.random() - 0.5))
-      }
-    >
-      Shuffle Images
-    </button>
-
-      <Welcome name="Apple fritter" />
-      <h2> {name} </h2>
-      <p> {fact} </p>
-
-    </>
-  )
-}
+  );
+};
 
 export default App;

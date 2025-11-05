@@ -1,0 +1,28 @@
+.body-display {
+  position: relative;
+  width: 50%;
+  background: var(--cream);
+  padding: 40px;
+  box-shadow: 0 6px 14px rgba(0,0,0,0.1);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.body-image {
+  width: 100%;
+  height: auto;
+  filter: contrast(95%) saturate(90%);
+  display: block;
+}
+
+.tattoo-overlay {
+  position: absolute;
+  top: 40px;
+  left: 40px;
+  width: calc(100% - 80px);
+  height: calc(100% - 80px);
+  pointer-events: none;
+  opacity: 0.95;
+  object-fit: contain;
+}

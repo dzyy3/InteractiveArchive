@@ -1,0 +1,24 @@
+.tattoo-slot {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+label {
+  font-weight: bold;
+  text-transform: uppercase;
+  color: #333;
+}
+
+select {
+  padding: 8px;
+  border: 1px solid #ccc;
+  font-size: 16px;
+}
+
+.tattoo-preview {
+  width: 80px;
+  height: auto;
+  margin-top: 5px;
+  border: 1px solid #eee;
+}
